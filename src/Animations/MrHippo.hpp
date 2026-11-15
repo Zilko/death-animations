@@ -36,7 +36,7 @@ private:
         
         #else
 
-        FILE* fp = fopen(utils::string::pathToString(path).c_str(), "rb");
+        FILE* fp = fopen(path.c_str(), "rb");
 
         #endif
 
