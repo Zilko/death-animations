@@ -3,7 +3,7 @@
 #include "Other/Utils.hpp"
 
 void FolderSetting::onFolder(CCObject* obj) {
-    if (!std::filesystem::exists(m_setting.folder))
+    if (!m_setting.folder.exists())
         if (utils::file::createDirectoryAll(m_setting.folder).isErr())
             return;
 

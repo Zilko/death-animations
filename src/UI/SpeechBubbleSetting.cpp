@@ -10,8 +10,9 @@ void SpeechBubbleSetting::onSelectorArrow(CCObject* obj) {
 }
 
 void SpeechBubbleSetting::init(float y) {
-    for (const std::filesystem::path& path : Utils::getAllFilesFromFolder(Mod::get()->getSaveDir() / "speech-bubbles", { ".png", ".jpg" }))
-        m_setting.elements.push_back(utils::string::pathToString(path.stem()));
+    for (const asp::fs::Path& path : Utils::getAllFilesFromFolder(Mod::get()->getSaveDir() / "speech-bubbles", { ".png", ".jpg" }))
+        if (path.stem().has_value())
+        m_setting.elements.push_back(std::string(path.stem().value()));
 
     SelectSetting::init(y);
 

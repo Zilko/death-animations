@@ -3,11 +3,14 @@
 // all thanks to https://github.com/CallocGD/GD-2.205-Decompiled
 // and also from https://github.com/geode-sdk/geode
 
-void ProScrollLayer::scrollWheel(float pointX, float pointY) {
+bool ProScrollLayer::scrollWheel(float pointX, float pointY) {
     if (pointX != 0.0) {
         CCScrollLayerExt::scrollLayer(pointX);
     }
+
+    return true;
 }
+
 bool ProScrollLayer::ccTouchBegan(cocos2d::CCTouch *touch, cocos2d::CCEvent *event) {
     if (geode::cocos::nodeIsVisible(this)) {
         bool value = CCScrollLayerExt::ccTouchBegan(touch, event);
@@ -108,7 +111,7 @@ ProScrollLayer::ProScrollLayer(cocos2d::CCRect const& rect, bool scrollWheelEnab
     this->setTouchEnabled(true);
     this->setUserFlag("alk.better-touch-prio/steals-touch");
 
-    CCTouchDispatcher::get()->registerForcePrio(this, 2);
+    CCTouchDispatcher::get()->registerForcePrio(this, 2, 0);
 }
 
 ProScrollLayer::~ProScrollLayer() {

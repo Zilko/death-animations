@@ -122,7 +122,7 @@ struct AnimationSetting {
     SettingType type;
     
     std::vector<std::string> elements;
-    std::filesystem::path folder;
+    asp::fs::Path folder;
 };
 
 inline const std::unordered_map<std::string, float> globalFloatDefaults = {

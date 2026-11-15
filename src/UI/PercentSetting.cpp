@@ -2,25 +2,21 @@
 
 #include "Other/Utils.hpp"
 
-void PercentSetting::textChanged(CCTextInputNode* node) {
-    int number = numFromString<int>(node->getString()).unwrapOr(0);
-    
-    number = std::clamp(number, 0, 100);
-    node->setDelegate(nullptr);
-    node->setString(std::to_string(number).c_str());
-    node->setDelegate(this);
-    
-    Utils::saveSetting(m_animation.id, m_setting.id, number / 1.f);
-}
-
 void PercentSetting::init(float y) {
     BaseSetting::init(y);
     
     m_input = TextInput::create(70, "%");
    	m_input->setPosition({96, 10});
    	m_input->setScale(0.525f);
-   	m_input->getInputNode()->setDelegate(this);
-   	m_input->getInputNode()->setAllowedChars("0123456789");
+   	m_input->setCallback([this](const std::string& str) {
+        int number = numFromString<int>(str).unwrapOr(0);
+    
+        number = std::clamp(number, 0, 100);
+        m_input->setString(std::to_string(number).c_str());
+    
+        Utils::saveSetting(m_animation.id, m_setting.id, number / 1.f);    
+    });
+   	m_input->setFilter("0123456789");
    	m_input->setString(std::to_string(static_cast<int>(Utils::getSettingFloat(m_animation.id, m_setting.id))).c_str());
     
     addChild(m_input);

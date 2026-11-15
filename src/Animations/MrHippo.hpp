@@ -27,12 +27,12 @@ private:
     }
 
     void playSpeech(float) {
-        std::filesystem::path path = Mod::get()->getResourcesDir() / fmt::format("hippo-{}.opus", m_speech);
+        asp::fs::Path path = Mod::get()->getResourcesDir() / fmt::format("hippo-{}.opus", m_speech);
 
         #ifdef GEODE_IS_WINDOWS
 
         FILE* fp = nullptr;
-        fopen_s(&fp, utils::string::pathToString(path).c_str(), "rb");
+        fopen_s(&fp, path.c_str(), "rb");
         
         #else
 

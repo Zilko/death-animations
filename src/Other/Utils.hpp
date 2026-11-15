@@ -12,14 +12,14 @@ class Utils {
 public:
 
     static int getRandomInt(int, int);
-    static std::filesystem::path getRandomFile(const std::filesystem::path&, const std::unordered_set<std::string>);
+    static asp::fs::Path getRandomFile(const asp::fs::Path&, const std::unordered_set<std::string>);
 
     static void playSound(Anim, const std::string&, float, float);
-    static void playSound(Anim, float, float, const std::filesystem::path&);
+    static void playSound(Anim, float, float, const asp::fs::Path&);
     static void playSound(Anim, const std::string&, float, int, int, int, float = 1.f, bool = false, int = 0);
     static void playSound(Anim, const std::string&, float, int, int, float = 1.f, bool = false);
     static SoundUpdater* playSoundManual(Anim, const std::string&, float, float);
-    static SoundUpdater* playSoundManual(Anim, float, float, const std::filesystem::path&);
+    static SoundUpdater* playSoundManual(Anim, float, float, const asp::fs::Path&);
     
     static Anim getSelectedAnimationEnum();
     static const DeathAnimation& getSelectedAnimation();
@@ -39,7 +39,7 @@ public:
     static void setHighestZ(CCNode*);
 
     static void fixScaleTextureSizexd(CCNode*);
-    static std::vector<std::filesystem::path> getAllFilesFromFolder(const std::filesystem::path&, const std::unordered_set<std::string>);
+    static std::vector<asp::fs::Path> getAllFilesFromFolder(const asp::fs::Path&, const std::unordered_set<std::string>);
     static ccColor3B applyHSV(const ccColor3B&, const NoobHSV&);
     static std::vector<std::string> split(const std::string&, char, size_t = 0);
 

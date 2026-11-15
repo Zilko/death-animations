@@ -15,7 +15,7 @@ private:
     FLAlertLayer* m_layer = nullptr;
 
     std::unordered_map<int, CCSprite*> m_sprites;
-    std::vector<std::filesystem::path> m_speechBubbles;
+    std::vector<asp::fs::Path> m_speechBubbles;
     
     int m_currentSpeechBubble = 0;
 
@@ -55,7 +55,7 @@ private:
             return;
         }
 
-        CCSprite* spr = CCSprite::create(utils::string::pathToString(m_speechBubbles[speechBubble]).c_str());
+        CCSprite* spr = CCSprite::create(m_speechBubbles[speechBubble].c_str());
         spr->setAnchorPoint({0.5f, 1});
         spr->setPosition({m_size.width / 2.f, m_size.height});
 
@@ -118,9 +118,9 @@ private:
     void onSaveImage(CCObject*) {
         if (!m_currentSprite) return;
 
-        std::filesystem::path folder = Mod::get()->getSaveDir() / "screenshots";
+        asp::fs::Path folder = Mod::get()->getSaveDir() / "screenshots";
 
-        if (!std::filesystem::exists(folder))
+        if (!folder.exists())
             if (utils::file::createDirectoryAll(folder).isErr())
                 return Notification::create("Fail", NotificationIcon::Error)->show();
 
@@ -136,9 +136,9 @@ private:
         auto now = std::chrono::system_clock::now();
         auto timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()).count();
 
-        std::string filepath = utils::string::pathToString(
+        std::string filepath = (
             folder / fmt::format("{}_{}.png", m_isPreview ? "speech_bubble" : m_playLayer->m_level->m_levelName, std::to_string(timestamp))
-        );
+        ).string();
 
         CCImage* image = renderTexture->newCCImage();
         image->saveToFile(
@@ -187,7 +187,7 @@ public:
                 Mod::get()->getResourcesDir() / "speech-bubble-1.png"
             );
 
-            if (!std::filesystem::exists(m_speechBubbles.front()))
+            if (!m_speechBubbles.front().exists())
                 return log::error("What did you do boy");
         }
 

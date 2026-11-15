@@ -51,6 +51,24 @@ if(opusfile_ADDED)
     
     file(WRITE "${opusfile_SOURCE_DIR}/CMakeLists.txt" "${_opusfile_cmake}")
 
+    file(READ "${opusfile_SOURCE_DIR}/src/stream.c" _opusfile_stream)
+    
+    if(NOT _opusfile_stream MATCHES "fp=_fdopen")
+        string(REPLACE
+            "fp=fdopen(_fd,_mode);"
+            "#ifdef _WIN32
+                fp=_fdopen(_fd,_mode);
+            #else
+                fp=fdopen(_fd,_mode);
+            #endif"
+            _opusfile_stream
+            "${_opusfile_stream}"
+        )
+
+        file(WRITE "${opusfile_SOURCE_DIR}/src/stream.c" "${_opusfile_stream}")
+
+    endif()
+
     add_subdirectory("${opusfile_SOURCE_DIR}" "${opusfile_BINARY_DIR}")
 endif()
 

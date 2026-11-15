@@ -1,13 +1,13 @@
 {
-    "geode": "5.7.1",
+    "geode": "6.0.0-alpha.2",
     "gd": {
-        "win": "2.2081",
-        "android": "2.2081",
-        "mac": "2.2081"
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091"
     },
     "id": "zilko.death_animations",
     "name": "Death Animations",
-    "version": "v1.1.4",
+    "version": "v1.1.5",
     "developer": "Zilko",
     "description": "it animates ur deaths",
     "links": {
@@ -23,11 +23,7 @@
   		"content"
   	],
     "dependencies": {
-  		"geode.node-ids": ">=1.23.1",
-        "hiimjustin000.more_icons": {
-            "version": ">=2.1.0",
-            "required": false
-        }
+  		"geode.node-ids": ">=1.23.1"
     },
     "resources": {
         "spritesheets": {

@@ -22,6 +22,8 @@
 #include <Geode/modify/CCKeyboardDispatcher.hpp>
 #include <Geode/modify/GJGarageLayer.hpp>
 
+#include <asp/fs/fs.hpp>
+
 $on_mod(Loaded) {
 
     Utils::setHookEnabled("cocos2d::CCFadeOut::create", false);
@@ -40,60 +42,50 @@ $on_mod(Loaded) {
         Mod::get()->setSavedValue("selected-animation", 1);
     
     if (!Mod::get()->setSavedValue("created-jumpscare-folders", true)) {
-        std::filesystem::path soundsFolder = Mod::get()->getSaveDir() / "jumpscare-sounds";
-        std::filesystem::path imagesFolder = Mod::get()->getSaveDir() / "jumpscare-images";
-        std::error_code ec;
+        asp::fs::Path soundsFolder = Mod::get()->getSaveDir() / "jumpscare-sounds";
+        asp::fs::Path imagesFolder = Mod::get()->getSaveDir() / "jumpscare-images";
         
         if (!utils::file::createDirectoryAll(soundsFolder).isErr())
-            std::filesystem::copy_file(
+            (void)asp::fs::copy(
                 Mod::get()->getResourcesDir() / "jumpscare.mp3",
-                soundsFolder / "jumpscare.mp3",
-                std::filesystem::copy_options::overwrite_existing,
-                ec
+                soundsFolder / "jumpscare.mp3"
             );
 
         if (!utils::file::createDirectoryAll(imagesFolder).isErr())
-            std::filesystem::copy_file(
+            (void)asp::fs::copy(
                 Mod::get()->getResourcesDir() / "jumpscare.png",
-                imagesFolder / "jumpscare.png",
-                std::filesystem::copy_options::overwrite_existing,
-                ec
+                imagesFolder / "jumpscare.png"
             );
+            
     } else if (!Mod::get()->setSavedValue("fapped-it-up", true)) {
-        std::filesystem::path imagesFolder = Mod::get()->getSaveDir() / "jumpscare-images";
-        std::error_code ec;
+        asp::fs::Path imagesFolder = Mod::get()->getSaveDir() / "jumpscare-images";
         
-        std::filesystem::copy_file(
+        (void)asp::fs::copy(
             Mod::get()->getResourcesDir() / "jumpscare.png",
-            imagesFolder / "jumpscare.png",
-            std::filesystem::copy_options::overwrite_existing,
-            ec
+            imagesFolder / "jumpscare.png"
         );
     }
 
     if (!Mod::get()->setSavedValue("created-speech-bubble-folder2", true)) {
-        std::filesystem::path folder = Mod::get()->getSaveDir() / "speech-bubbles";
+        asp::fs::Path folder = Mod::get()->getSaveDir() / "speech-bubbles";
         
         if (!utils::file::createDirectoryAll(folder).isErr())
             for (int i = 1; i < 6; i++) {
                 std::string name = fmt::format("speech-bubble-{}.png", i);
-                std::error_code ec;
                 
-                std::filesystem::copy_file(
+                (void)asp::fs::copy(
                     Mod::get()->getResourcesDir() / name,
-                    folder / name,
-                    std::filesystem::copy_options::overwrite_existing,
-                    ec
+                    folder / name
                 );
             }
     }
     
     CCSpriteFrameCache* cache = CCSpriteFrameCache::get();
     
-    cache->addSpriteFramesWithFile(string::pathToString(Mod::get()->getResourcesDir() / "blood-drops.plist").c_str());
+    cache->addSpriteFramesWithFile((Mod::get()->getResourcesDir() / "blood-drops.plist").c_str());
 
     for (int i = 1; i < 5; i++) {
-        cache->addSpriteFramesWithFile(string::pathToString(Mod::get()->getResourcesDir() / fmt::format("among-us-death-{}.plist", i)).c_str());
+        cache->addSpriteFramesWithFile((Mod::get()->getResourcesDir() / fmt::format("among-us-death-{}.plist", i)).c_str());
     }
 }
 

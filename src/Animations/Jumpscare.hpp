@@ -20,8 +20,8 @@ private:
 public:
 
     void start() override {
-        std::filesystem::path sound = Utils::getRandomFile(Mod::get()->getSaveDir() / "jumpscare-sounds", { ".mp3", ".ogg", ".wav" });
-        std::filesystem::path image = Utils::getRandomFile(Mod::get()->getSaveDir() / "jumpscare-images", { ".png", ".jpg" });
+        asp::fs::Path sound = Utils::getRandomFile(Mod::get()->getSaveDir() / "jumpscare-sounds", { ".mp3", ".ogg", ".wav" });
+        asp::fs::Path image = Utils::getRandomFile(Mod::get()->getSaveDir() / "jumpscare-images", { ".png", ".jpg" });
 
         if (sound.empty())
             sound = Mod::get()->getResourcesDir() / "jumpscare.mp3";
@@ -38,7 +38,7 @@ public:
         
         addChild(m_backgroundLayer);
         
-        m_jumpcare = CCSprite::create(utils::string::pathToString(image).c_str());
+        m_jumpcare = CCSprite::create(image.c_str());
 
         if (!m_jumpcare) return m_backgroundLayer->setVisible(false);
 

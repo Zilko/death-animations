@@ -29,15 +29,16 @@
 // #include "Animations/Wii.hpp"
 
 #include <random>
+#include <asp/fs/fs.hpp>
 
 int Utils::getRandomInt(int min, int max) {
     return utils::random::generate<int>(min, max + 1);
 }
 
-std::filesystem::path Utils::getRandomFile(const std::filesystem::path& folder, const std::unordered_set<std::string> validExtensions) {
-    const std::vector<std::filesystem::path>& files = getAllFilesFromFolder(folder, validExtensions);
+asp::fs::Path Utils::getRandomFile(const asp::fs::Path& folder, const std::unordered_set<std::string> validExtensions) {
+    const std::vector<asp::fs::Path>& files = getAllFilesFromFolder(folder, validExtensions);
 
-    if (files.empty()) return std::filesystem::path{};
+    if (files.empty()) return asp::fs::Path{};
 
     return files[getRandomInt(0, static_cast<int>(files.size()) - 1)];
 }
@@ -57,7 +58,7 @@ void Utils::playSound(Anim anim, const std::string& sound, float speed, int fade
     if (duration < 1000) duration = 1000;
             
     FMODAudioEngine::get()->playEffectAdvanced(
-        utils::string::pathToString(Mod::get()->getResourcesDir() / sound).c_str(),
+        (Mod::get()->getResourcesDir() / sound).c_str(),
         0.f, 0.f, volume, speed, false, false, start, duration, fadeIn, fadeOut, loop, 0, false, false, 0, 0, 0, 0
     );
 }
@@ -66,16 +67,16 @@ void Utils::playSound(Anim anim, const std::string& sound, float speed, float vo
     playSound(anim, speed, volume, Mod::get()->getResourcesDir() / sound);
 }
 
-void Utils::playSound(Anim anim, float speed, float volume, const std::filesystem::path& sound) {
+void Utils::playSound(Anim anim, float speed, float volume, const asp::fs::Path& sound) {
     if (Utils::getSettingBool(anim, "play-sound-effects"))
-        FMODAudioEngine::get()->playEffect(utils::string::pathToString(sound).c_str(), speed, 1.f, volume);
+        FMODAudioEngine::get()->playEffect(sound.c_str(), speed, 1.f, volume);
 }
 
 SoundUpdater* Utils::playSoundManual(Anim anim, const std::string& sound, float speed, float volume) {
     return playSoundManual(anim, speed, volume, Mod::get()->getResourcesDir() / sound);
 }
 
-SoundUpdater* Utils::playSoundManual(Anim anim, float speed, float volume, const std::filesystem::path& sound) {
+SoundUpdater* Utils::playSoundManual(Anim anim, float speed, float volume, const asp::fs::Path& sound) {
     if (!Utils::getSettingBool(anim, "play-sound-effects"))
         return nullptr;
             
@@ -83,7 +84,7 @@ SoundUpdater* Utils::playSoundManual(Anim anim, float speed, float volume, const
     FMOD::Sound* souwnd;
     FMOD::Channel* channel;
     
-    system->createSound(utils::string::pathToString(sound).c_str(), FMOD_DEFAULT, nullptr, &souwnd);
+    system->createSound(sound.c_str(), FMOD_DEFAULT, nullptr, &souwnd);
     system->playSound(souwnd, nullptr, false, &channel);
     channel->setVolume(volume);
     channel->setPitch(speed);
@@ -222,16 +223,25 @@ void Utils::fixScaleTextureSizexd(CCNode* sprite) {
     sprite->setScaleY(sprite->getScaleY() * mult);
 }
 
-std::vector<std::filesystem::path> Utils::getAllFilesFromFolder(const std::filesystem::path& folder, const std::unordered_set<std::string> validExtensions) {
-    std::vector<std::filesystem::path> files;
-    std::error_code ec;
+std::vector<asp::fs::Path> Utils::getAllFilesFromFolder(const asp::fs::Path& folder, const std::unordered_set<std::string> validExtensions) {
+    std::vector<asp::fs::Path> files;
 
-    for (const auto& file : std::filesystem::directory_iterator(folder, ec)) {
-        if (ec) return std::vector<std::filesystem::path>{};
+    auto iter = asp::fs::iterDir(folder);
 
-        if (std::filesystem::is_regular_file(file.status(ec)) && !ec)
-            if (validExtensions.contains(utils::string::pathToString(file.path().extension())))
-                files.push_back(file.path());
+    if (!iter.isOk()) {
+        return files;
+    }
+
+    for (auto entry : iter.unwrap()) {
+        if (!entry.isOk()) {
+            continue;    
+        }
+
+        auto file = entry.unwrap().path;
+        
+        if (file.isFile())
+            if (validExtensions.contains(std::string(file.extension().value_or(""))))
+                files.push_back(file);
     }
 
     return files;
