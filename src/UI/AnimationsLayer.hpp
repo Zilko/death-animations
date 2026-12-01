@@ -4,13 +4,11 @@
 
 #include "AnimationCell.hpp"
 
-class ProScrollLayer;
-
 class AnimationsLayer : public Popup {  
   
 private:
 
-    ProScrollLayer* m_scroll = nullptr;
+    ScrollLayer* m_scroll = nullptr;
 
     Border* m_border = nullptr;
 

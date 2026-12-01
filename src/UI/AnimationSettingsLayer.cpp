@@ -1,7 +1,6 @@
 #include "Other/Utils.hpp"
 
 #include "AnimationSettingsLayer.hpp"
-#include "ProScrollLayer.hpp"
 #include "ToggleSetting.hpp"
 #include "SpeedSetting.hpp"
 #include "PercentSetting.hpp"
@@ -114,7 +113,10 @@ bool AnimationSettingsLayer::init() {
     
     m_mainLayer->addChild(m_durationSprite);
     
-    ProScrollLayer* scroll = ProScrollLayer::create({270, 102});
+    ScrollLayer* scroll = ScrollLayer::create({270, 102});
+    scroll->setAnchorPoint({0.5f, 0.5f});
+    scroll->ignoreAnchorPointForPosition(false);
+    scroll->setStealingTouches(true);
 	scroll->setPosition(ccp(150, 85) - ccp(270, 102) / 2.f);
     m_mainLayer->addChild(scroll);
     

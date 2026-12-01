@@ -1,3 +1,8 @@
+# v1.1.5
+
+* port to v2.0981
+* fix death animation possibly playing when level is already completed
+
 # v1.1.4
 
 * fixed geen jumpscare

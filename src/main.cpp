@@ -141,6 +141,7 @@ class $modify(ProPlayLayer, PlayLayer) {
 
     bool shouldReturn(Anim anim) {
         return anim == Anim::None
+            || m_levelEndAnimationStarted
             || Utils::getRandomInt(1, 100) > static_cast<int>(Utils::getSettingFloat(anim, "probability"))
             || (m_isPracticeMode && !Utils::getSettingBool(anim, "play-in-practice"))
             || (m_isTestMode && !Utils::getSettingBool(anim, "play-in-testmode"))

@@ -794,10 +794,6 @@ private:
         m_player->m_followRelated = player->m_followRelated;
         m_player->m_unk838 = player->m_unk838;
         m_player->m_stateOnGround = player->m_stateOnGround;
-        m_player->m_stateUnk = player->m_stateUnk;
-        m_player->m_stateNoStickX = player->m_stateNoStickX;
-        m_player->m_stateNoStickY = player->m_stateNoStickY;
-        m_player->m_stateUnk2 = player->m_stateUnk2;
         m_player->m_stateBoostX = player->m_stateBoostX;
         m_player->m_stateBoostY = player->m_stateBoostY;
         m_player->m_maybeStateForce2 = player->m_maybeStateForce2;
