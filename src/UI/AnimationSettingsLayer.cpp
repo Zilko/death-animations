@@ -117,7 +117,7 @@ bool AnimationSettingsLayer::init() {
     scroll->setAnchorPoint({0.5f, 0.5f});
     scroll->ignoreAnchorPointForPosition(false);
     scroll->setStealingTouches(true);
-	scroll->setPosition(ccp(150, 85) - ccp(270, 102) / 2.f);
+	scroll->setPosition({150, 85});
     m_mainLayer->addChild(scroll);
     
     std::vector<AnimationSetting> settings;

@@ -464,7 +464,23 @@ private:
         if (m_cameraPos == ccp(0, 0))
             m_cameraPos = targetPos;
 
-        m_cameraPos = ccpLerp(m_cameraPos, targetPos, 1.f - expf(-6.84f * dt));
+        float stepDt = dt * 60.f;
+        float dampX = 1.f;
+        float dampY = 10.f;
+
+        if (dampX > 1.0f) {
+            float divX = (stepDt > 0.0f) ? (dampX / stepDt) : dampX;
+            m_cameraPos.x += (targetPos.x - m_cameraPos.x) / divX;
+        } else {
+            m_cameraPos.x = targetPos.x;
+        }
+
+        if (dampY > 1.0f) {
+            float divY = (stepDt > 0.0f) ? (dampY / stepDt) : dampY;
+            m_cameraPos.y += (targetPos.y - m_cameraPos.y) / divY;
+        } else {
+            m_cameraPos.y = targetPos.y;
+        }
 
         m_isSecondStep ? m_objectLayer->setPosition({targetPos.x, m_didJump ? m_lockedCameraYPos : m_cameraPos.y}) : m_objectLayer->setContentSize({targetPos.x, m_cameraPos.y});
 

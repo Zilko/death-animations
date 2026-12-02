@@ -1,3 +1,8 @@
+# v1.1.6
+
+* Fixed animation settinmgs
+* improved congregation camera follow accuracy for user deezman0698
+
 # v1.1.5
 
 * port to v2.0981
